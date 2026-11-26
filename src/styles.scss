@@ -1,0 +1,178 @@
+@use 'tokens';
+@use 'reset';
+@use 'typography';
+@use 'mixins' as *;
+
+// ---------- Layout ----------
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+// ---------- Acessibilidade ----------
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  @include label;
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.9rem 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-champagne-light);
+  color: var(--color-ink);
+}
+
+// ---------- Botões ----------
+.btn {
+  @include label;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.9rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--dur-base) var(--ease-out-expo);
+
+  // preenchimento que sobe devagar no hover
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-ink);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  &--primary {
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+
+    &::before {
+      background: var(--color-cocoa-deep);
+    }
+  }
+
+  &--ghost {
+    color: var(--color-ink);
+  }
+
+  &--light {
+    border-color: var(--color-on-dark);
+    color: var(--color-on-dark);
+
+    &::before {
+      background: var(--color-on-dark);
+    }
+  }
+
+  @include fine-pointer {
+    &:hover::before {
+      transform: scaleY(1);
+    }
+
+    &--ghost:hover {
+      color: var(--color-on-dark);
+    }
+
+    &--light:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  &[disabled],
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+  }
+}
+
+.link-line {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 100% 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out-expo);
+
+  @include fine-pointer {
+    &:hover {
+      background-size: 0 1px;
+      background-position: 100% calc(100% - 0.6rem);
+    }
+  }
+}
+
+// ---------- Estado inicial das animações ----------
+// Só vale depois que o JS liga a classe .js-anim (ver index.html) e nunca com reduced-motion.
+.js-anim {
+  [data-anim='reveal'],
+  [data-anim='split'] {
+    opacity: 0;
+  }
+
+  [data-anim='image'] {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+// Folga na máscara do SplitText para não cortar descendentes (ç, g, p)
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

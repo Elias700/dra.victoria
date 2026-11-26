@@ -1,0 +1,66 @@
+<figure class="ba">
+  <div #stage class="ba__stage" [style.aspect-ratio]="ratio()">
+    <img
+      class="ba__img"
+      [src]="item().before"
+      [width]="item().width"
+      [height]="item().height"
+      [alt]="item().altBefore"
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+    />
+    <div class="ba__after">
+      <img
+        #afterImg
+        class="ba__img"
+        [src]="item().after"
+        [width]="item().width"
+        [height]="item().height"
+        [alt]="item().altAfter"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+      />
+    </div>
+
+    <span class="ba__line" aria-hidden="true"></span>
+    <span class="ba__tag ba__tag--before" aria-hidden="true">Antes</span>
+    <span class="ba__tag ba__tag--after" aria-hidden="true">Depois</span>
+    <span class="ba__mark">{{ cro }}</span>
+
+    @if (!interacted()) {
+      <span class="ba__hint" aria-hidden="true">
+        {{ finePointer() ? 'Passe o mouse para ver o resultado' : 'Toque para ver o depois' }}
+      </span>
+    }
+
+    <!-- Controle acessível sobre a imagem: foco, Enter/Espaço e setas -->
+    <div
+      #handle
+      class="ba__handle"
+      tabindex="0"
+      role="slider"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      aria-valuetext="Mostrando antes"
+      [attr.aria-label]="'Comparar antes e depois: ' + item().procedure"
+      (keydown)="onKeydown($event)"
+      (focus)="onFocus()"
+    ></div>
+  </div>
+
+  <div class="ba__footer">
+    <figcaption class="ba__caption">
+      <span class="ba__area">{{ areaLabel() }}</span>
+      <span class="ba__procedure">{{ item().procedure }}</span>
+      <span class="ba__text">{{ item().caption }} Resultados variam de pessoa para pessoa.</span>
+    </figcaption>
+    <button type="button" class="ba__toggle" [attr.aria-pressed]="showingAfter()" (click)="toggle()">
+      {{ showingAfter() ? 'Ver antes' : 'Ver depois' }}
+    </button>
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>
+</figure>

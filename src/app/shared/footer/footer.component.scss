@@ -1,0 +1,114 @@
+@use 'mixins' as *;
+
+.footer {
+  padding-block: var(--space-xl) 2rem;
+  background: var(--color-cocoa);
+  color: var(--color-on-dark);
+}
+
+.footer__slogan {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding-bottom: var(--space-l);
+  border-bottom: 1px solid var(--color-line-dark);
+
+  em {
+    font-style: italic;
+    color: var(--color-champagne-light);
+  }
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-l) var(--space-m);
+  padding-block: var(--space-l);
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+  }
+}
+
+.footer__name {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.footer__areas {
+  color: var(--color-on-dark-soft);
+}
+
+.footer__cro {
+  @include label;
+  margin-top: 1rem;
+  color: var(--color-champagne-light);
+}
+
+.footer__title {
+  @include label;
+  margin-bottom: 1rem;
+  color: var(--color-champagne-light);
+}
+
+.footer__list {
+  display: grid;
+  gap: 0.75rem;
+  color: var(--color-on-dark-soft);
+
+  strong {
+    display: block;
+    font-weight: 500;
+    color: var(--color-on-dark);
+  }
+
+  span {
+    display: block;
+  }
+
+  &--links {
+    gap: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      text-decoration: none;
+      transition: color var(--dur-fast);
+
+      @include fine-pointer {
+        &:hover {
+          color: var(--color-champagne-light);
+        }
+      }
+    }
+  }
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line-dark);
+  font-size: 0.875rem;
+  color: var(--color-on-dark-soft);
+}
+
+:focus-visible {
+  outline-color: var(--color-champagne-light);
+}

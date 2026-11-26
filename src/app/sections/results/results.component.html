@@ -1,0 +1,63 @@
+@if (allCases.length) {
+  <section id="resultados" class="results section" aria-labelledby="results-title">
+    <div class="container">
+      <header class="results__head">
+        <h2 id="results-title" class="h2" appSplitText>Resultados que respeitam quem você é</h2>
+        <p class="results__sub" appReveal>
+          <span class="results__sub--fine">Passe o mouse sobre cada imagem para ver o depois.</span>
+          <span class="results__sub--touch">Toque na imagem para ver o depois.</span>
+          Resultados variam de pessoa para pessoa.
+        </p>
+      </header>
+
+      @if (showFilters) {
+        <div class="results__filters" role="group" aria-label="Filtrar resultados por área">
+          @for (f of filters; track f.id) {
+            <button type="button" class="results__filter" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+              {{ f.label }}
+            </button>
+          }
+        </div>
+      }
+
+      <ul class="results__grid" role="list" appReveal revealChildren=".results__item" [revealStagger]="0.15">
+        @for (item of cases(); track item.slug) {
+          <li class="results__item">
+            <app-before-after-reveal [case]="item" />
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+} @else {
+  <!-- TODO: trocar por casos reais quando houver confirmação de autorização (cases.ts). -->
+  <section id="naturalidade" class="nature section" aria-labelledby="nature-title">
+    <div class="nature__grid container">
+      <div class="nature__head">
+        <h2 id="nature-title" class="h2" appSplitText>Naturalidade como princípio</h2>
+        <p class="lead" appReveal>
+          O melhor resultado é aquele em que você continua sendo você. É por isso que cada decisão passa por uma
+          pergunta: isso respeita quem você é?
+        </p>
+      </div>
+
+      <div class="nature__media" appImageReveal revealFrom="left">
+        <img ngSrc="detail-gaze" fill sizes="(min-width: 1024px) 38vw, 82vw" alt="Close do rosto da Drª. Victoria, com pele natural e expressão serena" />
+      </div>
+
+      <blockquote class="nature__quote" appReveal>
+        <p>Realçar, <em>não transformar.</em></p>
+      </blockquote>
+
+      <ol class="nature__list" role="list" appReveal revealChildren="li">
+        @for (p of principles; track p.title; let i = $index) {
+          <li>
+            <span aria-hidden="true">{{ '0' + (i + 1) }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+}

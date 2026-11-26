@@ -1,0 +1,101 @@
+@use 'mixins' as *;
+
+// Estado final (padrão sem JS / reduced-motion): fundo profundo, tudo legível.
+.manifesto {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: var(--space-section);
+  overflow: hidden;
+  color: var(--color-on-dark);
+  background: var(--color-porcelain);
+}
+
+.manifesto__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cocoa);
+}
+
+.manifesto__stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-l);
+}
+
+.manifesto__title {
+  display: grid;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 1rem + 8.5vw, 10.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.manifesto__less {
+  display: block;
+  color: var(--color-on-dark-soft);
+}
+
+.manifesto__more {
+  display: grid;
+  justify-self: end;
+  text-align: right;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+}
+
+.manifesto__more-soft {
+  font-weight: 300;
+  color: var(--color-ink);
+  filter: blur(5px); // estático; só a opacidade é animada
+  opacity: 0;
+}
+
+.manifesto__more-sharp {
+  font-weight: 500;
+  color: var(--color-champagne-light);
+
+  em {
+    font-style: italic;
+  }
+}
+
+.manifesto__body {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 36rem;
+  color: var(--color-on-dark-soft);
+
+  .lead {
+    color: var(--color-on-dark);
+  }
+
+  @include up($bp-lg) {
+    margin-left: auto;
+    margin-right: 8%;
+  }
+}
+
+// Com JS + movimento: estado inicial claro; a timeline leva ao estado final.
+:host-context(.js-anim) {
+  .manifesto__bg {
+    opacity: 0;
+  }
+
+  .manifesto__less {
+    color: var(--color-ink);
+  }
+
+  .manifesto__more-soft {
+    opacity: 0.55;
+  }
+
+  .manifesto__more-sharp,
+  .manifesto__body > * {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,209 @@
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3rem));
+  padding-bottom: var(--space-xl);
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-l);
+  align-items: end;
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-xl);
+    min-height: calc(100svh - var(--header-h) - var(--space-xl) - 3rem);
+  }
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding-bottom: 1rem;
+}
+
+.hero__slogan {
+  @include up($bp-lg) {
+    font-size: min(var(--fs-display), 6.1vw, 5.6rem);
+
+    .line {
+      white-space: nowrap;
+    }
+  }
+
+  .line {
+    display: block;
+    overflow: hidden;
+    // folga para descendentes (g, p) e itálico
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .intro-line {
+    display: block;
+  }
+
+  em {
+    font-style: italic;
+    color: var(--color-gold-text);
+  }
+}
+
+.hero__title {
+  max-width: 30rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  margin-top: -0.75rem;
+  color: var(--color-ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.hero__cro {
+  @include label;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+
+.hero__media {
+  position: relative;
+}
+
+.hero__mask {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-sand);
+
+  @include up($bp-lg) {
+    max-height: calc(100svh - var(--header-h) - 4rem);
+    margin-left: auto;
+  }
+}
+
+.hero__parallax {
+  position: absolute;
+  inset: -6% 0;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  display: none;
+  width: 2.75rem;
+  height: 3.5rem;
+  transform: translateX(-50%);
+
+  @include up($bp-lg) {
+    display: block;
+  }
+}
+
+.hero__scroll-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--color-line);
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+    transform: translateY(-100%);
+    animation: scroll-hint 2.6s var(--ease-in-out) 1.6s infinite;
+  }
+}
+
+// ---------- Entrada em CSS (sem esperar JS) ----------
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: fade-up 1.2s var(--ease-out-power3) var(--d, 0s) both;
+  }
+
+  .intro-line {
+    animation: line-up 1.3s var(--ease-out-expo) var(--d, 0s) both;
+  }
+
+  .hero__mask {
+    animation: mask-open 1.6s var(--ease-out-expo) 0.15s both;
+  }
+
+  .hero__parallax img {
+    animation: zoom-out 2.2s var(--ease-out-expo) 0.15s both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+// abre a partir de uma janela já visível: a imagem pinta no 1º frame (LCP)
+@keyframes mask-open {
+  from {
+    clip-path: inset(10% 12% 10% 12%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}

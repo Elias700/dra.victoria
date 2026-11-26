@@ -1,0 +1,137 @@
+<section id="contato" class="contact" aria-labelledby="contact-title">
+  <div class="contact__grid container">
+    <div class="contact__intro">
+      <h2 id="contact-title" class="contact__title" appSplitText>
+        {{ brand.sloganLine1 }} <em>{{ brand.sloganLine2 }}</em>
+      </h2>
+      <p class="contact__lead" appReveal>
+        O primeiro passo é uma avaliação: uma conversa sem pressa para entender o que você deseja e o que é indicado
+        para você.
+      </p>
+
+      <div class="contact__city" appReveal>
+        <p class="contact__label" id="contact-city-label">Cidade da avaliação</p>
+        <app-city-selector tone="dark" />
+      </div>
+
+      <div class="contact__actions" appReveal>
+        @if (whatsappHref(); as href) {
+          <a class="btn btn--light" [href]="href" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" /> Agendar pelo WhatsApp em {{ cities.location().city }}
+            <span class="visually-hidden">(abre em nova aba)</span>
+          </a>
+        }
+        @if (instagram) {
+          <a class="link-line" [href]="instagram" target="_blank" rel="noopener">
+            <app-icon name="instagram" /> Instagram <span class="visually-hidden">(abre em nova aba)</span>
+          </a>
+        }
+      </div>
+
+      <p class="contact__cro">{{ professional.title }} · {{ professional.croBA }}
+        @if (professional.croDF) { · {{ professional.croDF }} }
+      </p>
+    </div>
+
+    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="form-title">
+      <h3 id="form-title" class="contact__form-title">Prefere que a equipe entre em contato?</h3>
+      <p class="contact__form-note">Pedimos só o necessário para o agendamento. Não envie fotos nem informações de saúde por aqui.</p>
+
+      <div class="field">
+        <label for="f-name">Nome</label>
+        <input id="f-name" type="text" formControlName="name" autocomplete="name"
+          [attr.aria-invalid]="showError('name')" [attr.aria-describedby]="showError('name') ? 'e-name' : null" />
+        @if (showError('name')) {
+          <p class="field__error" id="e-name">Informe seu nome.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="f-phone">Telefone (WhatsApp)</label>
+        <input id="f-phone" type="tel" inputmode="tel" formControlName="phone" autocomplete="tel-national" placeholder="(71) 90000-0000"
+          [attr.aria-invalid]="showError('phone')" [attr.aria-describedby]="showError('phone') ? 'e-phone' : 'h-phone'" />
+        <p class="field__hint" id="h-phone">Com DDD.</p>
+        @if (showError('phone')) {
+          <p class="field__error" id="e-phone">Informe um telefone válido, com DDD.</p>
+        }
+      </div>
+
+      <fieldset class="field field--choices" [attr.aria-describedby]="showError('city') ? 'e-city' : null">
+        <legend>Cidade</legend>
+        <div class="choices">
+          @for (loc of locations; track loc.id) {
+            <label class="choice">
+              <input type="radio" formControlName="city" [value]="loc.id" />
+              <span>{{ loc.label }}</span>
+            </label>
+          }
+        </div>
+        @if (showError('city')) {
+          <p class="field__error" id="e-city">Escolha a cidade.</p>
+        }
+      </fieldset>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-interest">Interesse</label>
+          <select id="f-interest" formControlName="interest"
+            [attr.aria-invalid]="showError('interest')" [attr.aria-describedby]="showError('interest') ? 'e-interest' : null">
+            <option value="" disabled>Selecione</option>
+            @for (opt of interests; track opt) {
+              <option [value]="opt">{{ opt }}</option>
+            }
+          </select>
+          @if (showError('interest')) {
+            <p class="field__error" id="e-interest">Escolha uma opção.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="f-period">Melhor período</label>
+          <select id="f-period" formControlName="period"
+            [attr.aria-invalid]="showError('period')" [attr.aria-describedby]="showError('period') ? 'e-period' : null">
+            <option value="" disabled>Selecione</option>
+            @for (opt of periods; track opt) {
+              <option [value]="opt">{{ opt }}</option>
+            }
+          </select>
+          @if (showError('period')) {
+            <p class="field__error" id="e-period">Escolha um período.</p>
+          }
+        </div>
+      </div>
+
+      <div class="field field--consent">
+        <label class="consent">
+          <input type="checkbox" formControlName="consent"
+            [attr.aria-invalid]="showError('consent')" [attr.aria-describedby]="showError('consent') ? 'e-consent' : null" />
+          <span>
+            Autorizo o uso destes dados apenas para contato sobre o agendamento, conforme a
+            <a routerLink="/politica-de-privacidade">Política de Privacidade</a> (LGPD).
+          </span>
+        </label>
+        @if (showError('consent')) {
+          <p class="field__error" id="e-consent">É preciso autorizar para enviarmos o contato.</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--light contact__submit" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'Enviando…' : 'Solicitar contato' }}
+      </button>
+
+      <div class="contact__status" role="status" aria-live="polite">
+        @switch (status()) {
+          @case ('sent') {
+            <p>Recebemos seu pedido. A equipe vai entrar em contato pelo telefone informado.</p>
+          }
+          @case ('not-configured') {
+            <p>O envio pelo formulário ainda está sendo configurado. Por enquanto, use o WhatsApp ou o Instagram.</p>
+          }
+          @case ('error') {
+            <p>Não foi possível enviar agora. Tente novamente em alguns instantes.</p>
+          }
+        }
+      </div>
+    </form>
+  </div>
+</section>

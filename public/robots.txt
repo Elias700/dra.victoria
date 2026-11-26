@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: descomentar quando o domínio de produção estiver definido
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

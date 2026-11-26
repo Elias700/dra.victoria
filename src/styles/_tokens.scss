@@ -1,0 +1,83 @@
+// Design tokens — Drª. Victoria Da Rocha
+// Paleta derivada do dourado do logo, em versão "quiet luxury".
+// Contraste: textos só em --color-ink, --color-ink-soft e --color-gold-text sobre os fundos claros,
+// e em --color-on-dark / --color-champagne-light sobre --color-cocoa.
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond-latin-italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/fonts/jost-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  // Cores
+  --color-porcelain: #f6f1ea; // fundo principal
+  --color-sand: #ede4d8; // fundos alternados
+  --color-nude: #cbb8a6; // linhas e molduras (não usar em texto)
+  --color-champagne: #b8946a; // detalhes decorativos (não usar em texto sobre claro)
+  --color-champagne-light: #d9be94; // destaque sobre fundo escuro (7.4:1 sobre cocoa)
+  --color-gold-text: #7e6040; // texto de destaque sobre claro (≈5:1)
+  --color-ink: #3b2a22; // texto principal e CTAs (≈12:1)
+  --color-ink-soft: #5a463b; // texto secundário (≈7.5:1)
+  --color-cocoa: #3b2a22; // fundo profundo
+  --color-cocoa-deep: #2c1f19;
+  --color-on-dark: #f6f1ea;
+  --color-on-dark-soft: #d8cbbd; // texto secundário sobre cocoa (≈9:1)
+  --color-line: rgb(59 42 34 / 0.16);
+  --color-line-dark: rgb(246 241 234 / 0.18);
+  --color-focus: #7e6040;
+
+  // Tipografia
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  --fs-display: clamp(3.1rem, 1.4rem + 7vw, 9rem);
+  --fs-h2: clamp(2.5rem, 1.5rem + 3.6vw, 5.25rem);
+  --fs-h3: clamp(1.6rem, 1.3rem + 1.1vw, 2.25rem);
+  --fs-lead: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-label: 0.8125rem;
+
+  --lh-tight: 1.02;
+  --lh-heading: 1.1;
+  --lh-body: 1.7;
+  --tracking-label: 0.22em;
+
+  // Espaços
+  --gutter: clamp(1rem, 0.4rem + 3vw, 4.5rem);
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  --space-l: clamp(2.5rem, 1.8rem + 2.5vw, 4.5rem);
+  --space-xl: clamp(4rem, 2.5rem + 5vw, 8rem);
+  --space-section: clamp(6rem, 3.5rem + 9vw, 13rem);
+  --container: 90rem;
+  --header-h: 4.5rem;
+  --radius: 2px;
+
+  // Movimento — lento e preciso
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-power3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-base: 0.9s;
+  --dur-slow: 1.4s;
+}

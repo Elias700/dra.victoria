@@ -1,0 +1,102 @@
+<section id="onde-atendo" class="locations section" aria-labelledby="locations-title">
+  <div class="container">
+    <header class="locations__head">
+      <h2 id="locations-title" class="h2" appSplitText>Salvador e Brasília</h2>
+      <p class="locations__intro" appReveal>
+        A mesma forma de cuidar, nas duas cidades. Escolha onde prefere ser atendida ou atendido.
+      </p>
+    </header>
+
+    <div class="locations__tabs" role="tablist" aria-label="Cidades de atendimento">
+      @for (loc of locations; track loc.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="locations__tab"
+          [id]="'tab-' + loc.id"
+          [attr.aria-selected]="cities.city() === loc.id"
+          [attr.aria-controls]="'panel-' + loc.id"
+          [attr.tabindex]="cities.city() === loc.id ? 0 : -1"
+          (click)="select(loc.id)"
+          (keydown)="onTabKeydown($event, i)"
+        >
+          <span class="locations__tab-name">{{ loc.city }}</span>
+          <span class="locations__tab-state">{{ loc.state }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="locations__panels">
+      @for (loc of view(); track loc.id) {
+        <div
+          role="tabpanel"
+          class="locations__panel"
+          [id]="'panel-' + loc.id"
+          [attr.aria-labelledby]="'tab-' + loc.id"
+          [class.is-active]="cities.city() === loc.id"
+          [attr.hidden]="cities.city() === loc.id ? null : ''"
+          tabindex="0"
+        >
+          <div class="locations__info">
+            <h3 class="h3">{{ loc.label }}</h3>
+
+            <dl class="locations__details">
+              <div>
+                <dt>Endereço</dt>
+                <dd>{{ loc.address ?? 'Endereço em breve.' }}</dd>
+              </div>
+              <div>
+                <dt>Dias de atendimento</dt>
+                <dd>{{ loc.schedule ?? 'Agenda em breve.' }}</dd>
+              </div>
+              @if (loc.registration) {
+                <div>
+                  <dt>Registro</dt>
+                  <dd>{{ professional.title }} · {{ loc.registration }}</dd>
+                </div>
+              }
+              @if (loc.clinic; as clinic) {
+                <div>
+                  <dt>Clínica</dt>
+                  <dd>{{ clinic.name }} · EPAO {{ clinic.epao }} · Responsável técnico: {{ clinic.technicalLead }}</dd>
+                </div>
+              }
+            </dl>
+
+            <div class="locations__actions">
+              @if (loc.whatsappHref) {
+                <a class="btn btn--primary" [href]="loc.whatsappHref" target="_blank" rel="noopener">
+                  <app-icon name="whatsapp" /> Agendar em {{ loc.city }}
+                  <span class="visually-hidden">(WhatsApp, abre em nova aba)</span>
+                </a>
+              } @else {
+                <a class="btn btn--primary" href="#contato">Agendar em {{ loc.city }}</a>
+              }
+              @if (loc.directionsUrl) {
+                <a class="link-line" [href]="loc.directionsUrl" target="_blank" rel="noopener">
+                  <app-icon name="pin" /> Como chegar <span class="visually-hidden">(abre o mapa em nova aba)</span>
+                </a>
+              }
+            </div>
+          </div>
+
+          <div class="locations__map">
+            @if (loc.map) {
+              <iframe
+                [src]="loc.map"
+                [title]="'Mapa: ' + loc.label"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            } @else {
+              <div class="locations__map-placeholder" aria-hidden="true">
+                <span>{{ loc.city }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

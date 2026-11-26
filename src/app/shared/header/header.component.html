@@ -1,0 +1,62 @@
+<header class="bar" #bar [class.is-open]="menuOpen()" (keydown)="trapFocus($event)">
+  <div class="bar__inner">
+    <a class="brand" routerLink="/">
+      <span class="brand__name">Victoria <em>Da Rocha</em></span>
+      <span class="brand__tag">Odontologia &amp; Estética Facial</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul role="list">
+        @for (link of links; track link.href) {
+          <li>
+            <a class="nav__link" [href]="'/' + link.href" (click)="onNavClick($event, '/' + link.href)">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="bar__actions">
+      <a class="btn btn--primary bar__cta" href="/#contato" (click)="onNavClick($event, '/#contato')">Agendar avaliação</a>
+      <button
+        #toggle
+        type="button"
+        class="menu-toggle"
+        aria-controls="menu-mobile"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="menu-toggle__label" aria-hidden="true">{{ menuOpen() ? 'Fechar' : 'Menu' }}</span>
+        <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    #panel
+    id="menu-mobile"
+    class="panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [attr.aria-hidden]="!menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    <nav aria-label="Menu mobile">
+      <ul role="list" class="panel__list">
+        @for (link of links; track link.href; let i = $index) {
+          <li [style.--i]="i">
+            <a class="panel__link" [href]="'/' + link.href" (click)="onNavClick($event, '/' + link.href)">
+              <span class="panel__index" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="panel__footer">
+      <a class="btn btn--primary" href="/#contato" (click)="onNavClick($event, '/#contato')">Agendar avaliação</a>
+      <p class="panel__cro">{{ professional.title }} · {{ professional.croBA }}</p>
+    </div>
+  </div>
+</header>

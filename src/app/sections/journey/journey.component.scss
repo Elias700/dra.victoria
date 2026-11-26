@@ -1,0 +1,112 @@
+@use 'mixins' as *;
+
+.journey {
+  padding-block: var(--space-section);
+  background: var(--color-porcelain);
+
+  @include up($bp-lg) {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 2rem) 3rem;
+  }
+}
+
+.journey__inner {
+  display: grid;
+  gap: var(--space-l);
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+}
+
+.journey__head {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+}
+
+.journey__intro {
+  max-width: 28rem;
+  color: var(--color-ink-soft);
+}
+
+// Número grande que rola dentro de uma janela (só desktop)
+.journey__counter {
+  display: none;
+  height: clamp(7rem, 12vw, 11rem);
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: clamp(7rem, 12vw, 11rem);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  color: var(--color-champagne);
+
+  @include up($bp-lg) {
+    display: block;
+  }
+}
+
+.journey__counter-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.journey__counter-num {
+  display: block;
+  height: clamp(7rem, 12vw, 11rem);
+}
+
+.journey__progress {
+  display: none;
+  width: 1px;
+  height: 6rem;
+  background: var(--color-line);
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: top;
+  }
+
+  @include up($bp-lg) {
+    display: block;
+  }
+}
+
+.journey__steps {
+  display: grid;
+  border-top: 1px solid var(--color-line);
+}
+
+.journey__step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.25rem 1rem;
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--color-line);
+
+  .h3,
+  p {
+    grid-column: 2;
+  }
+
+  p {
+    color: var(--color-ink-soft);
+    max-width: 34rem;
+  }
+}
+
+.journey__num {
+  grid-row: 1 / span 2;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-gold-text);
+  line-height: 1.5;
+}

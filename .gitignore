@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Fotos de pacientes e originais (dados sensíveis, não versionar)
+/assets-src/originals/

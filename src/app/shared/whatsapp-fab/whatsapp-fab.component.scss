@@ -1,0 +1,95 @@
+@use 'mixins' as *;
+
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    transform var(--dur-base) var(--ease-out-expo);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+.fab__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  min-width: 3.25rem;
+  padding: 0.85rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  text-decoration: none;
+  box-shadow: 0 10px 30px -12px rgb(44 31 25 / 0.45);
+
+  app-icon {
+    font-size: 1.4rem;
+  }
+}
+
+.fab__label {
+  @include label;
+  font-size: 0.6875rem;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width var(--dur-base) var(--ease-out-expo);
+
+  @include up($bp-md) {
+    max-width: 16rem;
+    padding-right: 0.4rem;
+  }
+}
+
+.fab__menu {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-porcelain);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  visibility: hidden;
+  transition:
+    opacity var(--dur-fast) var(--ease-out-power3),
+    transform var(--dur-fast) var(--ease-out-power3),
+    visibility 0s linear var(--dur-fast);
+
+  &.is-open {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.fab__option {
+  @include label;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+
+  @include fine-pointer {
+    &:hover {
+      background: var(--color-sand);
+    }
+  }
+}

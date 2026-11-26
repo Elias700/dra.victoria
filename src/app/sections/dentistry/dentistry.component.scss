@@ -1,0 +1,102 @@
+@use 'mixins' as *;
+
+.dentistry {
+  background: var(--color-sand);
+}
+
+.dentistry__grid {
+  display: grid;
+  gap: var(--space-l);
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+.dentistry__media {
+  @include up($bp-lg) {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.dentistry__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-nude);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+}
+
+.dentistry__content {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+
+  @include up($bp-lg) {
+    padding-top: var(--space-xl);
+  }
+}
+
+.dentistry__list {
+  display: grid;
+  margin-top: var(--space-m);
+  border-top: 1px solid var(--color-line);
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: var(--color-ink-soft);
+  }
+}
+
+.dentistry__num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--color-gold-text);
+  line-height: 1.4;
+}
+
+.dentistry__subtitle {
+  @include label;
+  margin-top: var(--space-m);
+  color: var(--color-gold-text);
+}
+
+.dentistry__treatments {
+  display: grid;
+  gap: 1.25rem;
+
+  li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  strong {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+  }
+
+  span {
+    color: var(--color-ink-soft);
+  }
+}
+
+.dentistry__case {
+  margin-top: var(--space-m);
+}
