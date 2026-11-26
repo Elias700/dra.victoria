@@ -370,9 +370,9 @@ export const navLinks = [
 ] as const;
 
 export function whatsappLink(location: CityLocation): string | null {
-  if (!location.whatsapp) return null;
   const message = `Olá, Drª. Victoria! Gostaria de agendar uma avaliação em ${location.city}.`;
-  return `https://wa.me/${location.whatsapp}?text=${encodeURIComponent(message)}`;
+  // Sem número cadastrado (TODO), abre o WhatsApp para a pessoa escolher o contato.
+  return `https://wa.me/${location.whatsapp ?? ''}?text=${encodeURIComponent(message)}`;
 }
 
 export function instagramUrl(): string | null {
